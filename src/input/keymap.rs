@@ -29,6 +29,7 @@ pub fn default_map() -> HashMap<Vec<String>, KeyAction> {
     bind(&["Enter"], KeyAction::Open);
     bind(&["Backspace"], KeyAction::Back);
     bind(&["q"], KeyAction::Back);
+    bind(&["Esc"], KeyAction::Back);
     bind(&["/"], KeyAction::Filter);
     bind(&["n"], KeyAction::NextMatch);
     bind(&["N"], KeyAction::PrevMatch);

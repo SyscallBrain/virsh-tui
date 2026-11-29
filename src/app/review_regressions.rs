@@ -1818,3 +1818,24 @@ async fn arrows_stop_at_the_first_and_last_domain_tab() {
     }
     assert_eq!(app.detail.as_ref().unwrap().tab, last);
 }
+
+#[tokio::test]
+async fn esc_goes_back_but_first_cancels_what_is_pending() {
+    let esc = || ev(KeyCode::Esc, KeyModifiers::empty());
+    let mut app = fixture_app();
+    let mut d = DetailState::demo("vt-test-a");
+    d.tab = DetailTab::Hardware;
+    d.hw_insert = true;
+    app.detail = Some(d);
+    app.view = View::Detail;
+    app.handle_key_event(esc());
+    assert_eq!(app.view, View::Detail, "Esc leaves INSERT first");
+    assert!(!app.detail.as_ref().unwrap().hw_insert);
+    app.handle_key_event(plain(' '));
+    app.handle_key_event(esc());
+    assert_eq!(app.view, View::Detail, "Esc cancels a pending sequence first");
+    app.handle_key_event(esc());
+    assert_eq!(app.view, View::Dashboard);
+    app.handle_key_event(esc());
+    assert_eq!(app.view, View::Dashboard, "Esc does nothing at the top level");
+}

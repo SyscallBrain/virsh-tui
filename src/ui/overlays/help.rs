@@ -112,7 +112,7 @@ pub fn sections(map: &Keymap) -> Vec<Section> {
                 ("1 … 5", "switch view", false, &[]),
                 ("← / →", "prev / next view", false, &[A::PrevView, A::NextView]),
                 ("⏎", "open", false, &[A::Open]),
-                ("⌫ / q", "back", false, &[]),
+                ("⌫ / q / ⎋", "back", false, &[]),
                 ("/", "filter", false, &[A::Filter]),
                 ("n / N", "next / prev match", false, &[A::NextMatch, A::PrevMatch]),
             ],

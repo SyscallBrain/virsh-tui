@@ -18,7 +18,7 @@ an overlay is open it takes every key: nothing reaches the view behind it.
 | `gg` / `G` | top / bottom | `go_top` / `go_bottom` |
 | `Ctrl-d` / `Ctrl-u` | half page down / up | `half_down` / `half_up` |
 | `Enter` | open | `open` |
-| `Backspace`, `q` | back (`q` quits from the top level) | `back` |
+| `Backspace`, `q`, `Esc` | back (`q` quits from the top level) | `back` |
 | `/` | filter | `filter` |
 | `n` / `N` | next / previous match | `next_match` / `prev_match` |
 | `H` / `L`, `[` / `]` | previous / next tab | `prev_tab` / `next_tab` |

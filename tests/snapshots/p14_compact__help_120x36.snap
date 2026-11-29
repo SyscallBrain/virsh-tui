@@ -14,7 +14,7 @@ expression: "shot(120, 36, |f|\noverlays::help::render(f, &th, \"\", &virsh_tui:
   │ 1 … 5       switch view     p           pause / resume   ␣mi / ␣me   insert / eject  :sort       cpu | mem | nam │  
   │ ← / →       prev / next vie Z           suspend to disk  ␣da / ␣dr   disk attach / r :w / :q     apply / close   │  
   │ ⏎           open            a           toggle autostart ␣ia / ␣il   NIC attach / li :!virsh     raw passthrough │  
-  │ ⌫ / q       back            c           serial console   ␣x          export XML                                  │  
+  │ ⌫ / q / ⎋   back            c           serial console   ␣x          export XML                                  │  
   │ /           filter          v           graphical viewer ␣t          edit tags       App                         │  
   │ n / N       next / prev mat e           edit XML ($EDITO ␣b          boot order      ?           this help       │  
   │                             X           undefine                                     ,           settings        │  

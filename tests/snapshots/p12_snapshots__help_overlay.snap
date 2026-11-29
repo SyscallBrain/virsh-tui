@@ -15,7 +15,7 @@ expression: "buffer_text(174, 43, |f|\noverlays::help::render(f, &th, \"\", &vir
          │ 1 … 5       switch view               p           pause / resume             ␣mi / ␣me   insert / eject ISO        :sort       cpu | mem | name          │         
          │ ← / →       prev / next view          Z           suspend to disk            ␣da / ␣dr   disk attach / resize      :w / :q     apply / close             │         
          │ ⏎           open                      a           toggle autostart           ␣ia / ␣il   NIC attach / link         :!virsh     raw passthrough           │         
-         │ ⌫ / q       back                      c           serial console             ␣x          export XML                                                      │         
+         │ ⌫ / q / ⎋   back                      c           serial console             ␣x          export XML                                                      │         
          │ /           filter                    v           graphical viewer           ␣t          edit tags                 App                                   │         
          │ n / N       next / prev match         e           edit XML ($EDITOR)         ␣b          boot order                ?           this help                 │         
          │                                       X           undefine                                                         ,           settings                  │         
