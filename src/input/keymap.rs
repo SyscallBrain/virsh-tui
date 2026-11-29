@@ -76,6 +76,7 @@ pub fn default_map() -> HashMap<Vec<String>, KeyAction> {
     bind(&["m"], KeyAction::Mark);
     bind(&["V"], KeyAction::Visual);
     bind(&["l"], KeyAction::LeaseFocus);
+    bind(&["Tab"], KeyAction::LeaseFocus);
     bind(&["Space", "l"], KeyAction::LeasePin);
     bind(&["Space", "L"], KeyAction::LeaseUnpin);
     bind(&["H"], KeyAction::PrevTab);

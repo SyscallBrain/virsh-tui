@@ -233,7 +233,7 @@ Keybindings, Connections, Monitoring, Confirmations, Console & viewer, and
 Doctor;
 it opens on General with the category list focused (`Enter` or `l` enters a
 category). `j` and `k` move through the options; in the theme list they also preview the
-theme live. `Enter` applies and saves, `h` and `l` switch panes, `Esc`
+theme live. `Enter` applies and saves, `h` and `l` (or `Tab`) switch panes, `Esc`
 reverts unsaved previews and closes.
 
 Keybindings lists every remappable action with its keys and lets you change

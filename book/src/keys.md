@@ -76,7 +76,7 @@ an overlay is open it takes every key: nothing reaches the view behind it.
 | `o` | cycle sort | `sort_cycle` |
 | `f` / `F` | cycle filter chips | `chip_cycle` / `chip_cycle_back` |
 | `t` | history window 60 s / 5 min / 1 h | `window_cycle` |
-| `l` | focus the leases table (Networks) | `lease_focus` |
+| `l`, `Tab` | focus the leases table (Networks) | `lease_focus` |
 | `u` | undo field (hardware editor) | `undo_field` |
 | `gx` | go to the XML tab | `goto_xml` |
 

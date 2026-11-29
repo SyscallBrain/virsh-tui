@@ -1839,3 +1839,27 @@ async fn esc_goes_back_but_first_cancels_what_is_pending() {
     app.handle_key_event(esc());
     assert_eq!(app.view, View::Dashboard, "Esc does nothing at the top level");
 }
+
+#[tokio::test]
+async fn tab_switches_panes_like_l() {
+    use ui::views::networks::NetFocus;
+    use ui::views::settings::SettingsPane;
+    let tab = || ev(KeyCode::Tab, KeyModifiers::empty());
+    let mut app = fixture_app();
+    app.view = View::Networks;
+    app.handle_key_event(tab());
+    assert_eq!(app.nets.focus, NetFocus::Leases);
+    app.handle_key_event(tab());
+    assert_eq!(app.nets.focus, NetFocus::Networks);
+
+    app.view = View::Storage;
+    let before = app.store.focus_pools;
+    app.handle_key_event(tab());
+    assert_ne!(app.store.focus_pools, before);
+
+    app.view = View::Dashboard;
+    app.settings = Some(ui::views::settings::SettingsState::open(&app.config));
+    assert_eq!(app.settings.as_ref().unwrap().pane, SettingsPane::Categories);
+    app.handle_key_event(tab());
+    assert_ne!(app.settings.as_ref().unwrap().pane, SettingsPane::Categories);
+}
