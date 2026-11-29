@@ -2520,14 +2520,30 @@ impl App {
             }
         }
         // ":" opens the ex line directly (also in the map).
-        for resolved in self.engine.feed(&seq) {
+        for mut resolved in self.engine.feed(&seq) {
+            use crate::input::engine::KeyAction as A;
+            // An open domain owns ←/→: they switch its tabs like H/L, but stop
+            // at the first and last tab instead of wrapping.
+            if self.view == View::Detail {
+                use crate::ui::views::detail::DetailTab;
+                let at = self
+                    .current_detail()
+                    .and_then(|d| DetailTab::ALL.iter().position(|t| *t == d.tab))
+                    .unwrap_or(0);
+                resolved.action = match resolved.action {
+                    A::PrevView if at == 0 => A::Noop,
+                    A::NextView if at + 1 == DetailTab::ALL.len() => A::Noop,
+                    A::PrevView => A::PrevTab,
+                    A::NextView => A::NextTab,
+                    other => other,
+                };
+            }
             if is_view_switch(resolved.action) && self.blocks_leaving_detail() {
                 continue;
             }
             if switch_view(resolved.action, &mut self.view) {
                 continue;
             }
-            use crate::input::engine::KeyAction as A;
             if resolved.action == A::Refresh {
                 self.request_refresh();
                 continue;

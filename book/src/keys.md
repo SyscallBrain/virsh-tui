@@ -23,7 +23,7 @@ an overlay is open it takes every key: nothing reaches the view behind it.
 | `n` / `N` | next / previous match | `next_match` / `prev_match` |
 | `H` / `L`, `[` / `]` | previous / next tab | `prev_tab` / `next_tab` |
 | `1` … `5` | Domains, Host, Networks, Storage, Events | `view_domains` … `view_events` |
-| `←` / `→` | previous / next view (stops at Domains and Events) | `prev_view` / `next_view` |
+| `←` / `→` | previous / next view (stops at Domains and Events); in an open domain, previous / next tab (stops at the first and last) | `prev_view` / `next_view` |
 
 ### Domain actions
 

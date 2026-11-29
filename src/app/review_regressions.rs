@@ -1784,3 +1784,37 @@ async fn arrows_step_through_the_views_and_stop_at_the_ends() {
     app.handle_key_event(left());
     assert_eq!(app.view, View::Storage);
 }
+
+#[tokio::test]
+async fn arrows_switch_tabs_in_an_open_domain() {
+    let mut app = fixture_app();
+    app.detail = Some(DetailState::demo("vt-test-a"));
+    app.view = View::Detail;
+    let first = app.detail.as_ref().unwrap().tab;
+    app.handle_key_event(ev(KeyCode::Right, KeyModifiers::empty()));
+    assert_eq!(app.view, View::Detail);
+    let second = app.detail.as_ref().unwrap().tab;
+    assert_ne!(second, first);
+    app.handle_key_event(ev(KeyCode::Left, KeyModifiers::empty()));
+    assert_eq!(app.detail.as_ref().unwrap().tab, first);
+    app.handle_key_event(shift('L'));
+    assert_eq!(app.detail.as_ref().unwrap().tab, second, "same as L");
+}
+
+#[tokio::test]
+async fn arrows_stop_at_the_first_and_last_domain_tab() {
+    use ui::views::detail::DetailTab;
+    let mut app = fixture_app();
+    let mut d = DetailState::demo("vt-test-a");
+    d.tab = DetailTab::ALL[0];
+    app.detail = Some(d);
+    app.view = View::Detail;
+    app.handle_key_event(ev(KeyCode::Left, KeyModifiers::empty()));
+    assert_eq!(app.view, View::Detail);
+    assert_eq!(app.detail.as_ref().unwrap().tab, DetailTab::ALL[0]);
+    let last = *DetailTab::ALL.last().unwrap();
+    for _ in 0..DetailTab::ALL.len() + 2 {
+        app.handle_key_event(ev(KeyCode::Right, KeyModifiers::empty()));
+    }
+    assert_eq!(app.detail.as_ref().unwrap().tab, last);
+}
