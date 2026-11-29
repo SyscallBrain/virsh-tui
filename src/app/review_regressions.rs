@@ -1768,3 +1768,19 @@ async fn backup_refuses_shut_off_domains_and_unknown_configs() {
     );
     assert!(app.active_job.is_none());
 }
+
+#[tokio::test]
+async fn arrows_step_through_the_views_and_stop_at_the_ends() {
+    let mut app = fixture_app();
+    let right = || ev(KeyCode::Right, KeyModifiers::empty());
+    let left = || ev(KeyCode::Left, KeyModifiers::empty());
+    assert_eq!(app.view, View::Dashboard);
+    app.handle_key_event(left());
+    assert_eq!(app.view, View::Dashboard, "stops at Domains");
+    for want in [View::Host, View::Networks, View::Storage, View::Events, View::Events] {
+        app.handle_key_event(right());
+        assert_eq!(app.view, want);
+    }
+    app.handle_key_event(left());
+    assert_eq!(app.view, View::Storage);
+}

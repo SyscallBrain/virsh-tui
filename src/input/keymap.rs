@@ -81,8 +81,6 @@ pub fn default_map() -> HashMap<Vec<String>, KeyAction> {
     bind(&["L"], KeyAction::NextTab);
     bind(&["["], KeyAction::PrevTab);
     bind(&["]"], KeyAction::NextTab);
-    bind(&["Left"], KeyAction::PrevTab);
-    bind(&["Right"], KeyAction::NextTab);
     bind(&["u"], KeyAction::UndoField);
     bind(&["g", "x"], KeyAction::GotoXml);
     // View tabs: single digits resolve via KeyEngine::flush after an idle
@@ -92,6 +90,8 @@ pub fn default_map() -> HashMap<Vec<String>, KeyAction> {
     bind(&["3"], KeyAction::ViewNetworks);
     bind(&["4"], KeyAction::ViewStorage);
     bind(&["5"], KeyAction::ViewEvents);
+    bind(&["Left"], KeyAction::PrevView);
+    bind(&["Right"], KeyAction::NextView);
     // Modes.
     bind(&[":"], KeyAction::Ex);
     bind(&["C-p"], KeyAction::Palette);

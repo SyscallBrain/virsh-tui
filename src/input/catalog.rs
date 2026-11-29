@@ -54,6 +54,8 @@ pub const CATALOG: &[ActionInfo] = &[
     info(A::ViewNetworks, "Navigation", "view networks"),
     info(A::ViewStorage, "Navigation", "view storage"),
     info(A::ViewEvents, "Navigation", "view events"),
+    info(A::PrevView, "Navigation", "previous view"),
+    info(A::NextView, "Navigation", "next view"),
     info(A::Visual, "Modes", "visual select"),
     info(A::Mark, "Modes", "mark / unmark"),
     info(A::Ex, "Modes", "ex command"),
@@ -218,7 +220,7 @@ mod tests {
     #[test]
     fn keys_of_sorts_shortest_first() {
         let map = default_map();
-        assert_eq!(keys_of(&map, KeyAction::PrevTab), vec![s(&["H"]), s(&["["]), s(&["Left"])]);
+        assert_eq!(keys_of(&map, KeyAction::PrevTab), vec![s(&["H"]), s(&["["])]);
         assert_eq!(keys_of(&map, KeyAction::GoTop), vec![s(&["g", "g"])]);
         assert_eq!(seq_text(&s(&["Space", "s", "c"])), "Space s c");
     }

@@ -30,6 +30,10 @@ fn seq_label(seq: &[String]) -> String {
             "Enter" => "⏎",
             "Backspace" => "⌫",
             "Esc" => "⎋",
+            "Left" => "←",
+            "Right" => "→",
+            "Up" => "↑",
+            "Down" => "↓",
             other => other,
         })
         .collect()
@@ -106,6 +110,7 @@ pub fn sections(map: &Keymap) -> Vec<Section> {
                 ("h / l", "focus pane ← →", false, &[]),
                 ("H / L", "prev / next tab", false, &[A::PrevTab, A::NextTab]),
                 ("1 … 5", "switch view", false, &[]),
+                ("← / →", "prev / next view", false, &[A::PrevView, A::NextView]),
                 ("⏎", "open", false, &[A::Open]),
                 ("⌫ / q", "back", false, &[]),
                 ("/", "filter", false, &[A::Filter]),

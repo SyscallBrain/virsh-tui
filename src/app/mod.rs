@@ -2501,6 +2501,8 @@ impl App {
                         | A::ViewNetworks
                         | A::ViewStorage
                         | A::ViewEvents
+                        | A::PrevView
+                        | A::NextView
                         | A::Noop
                 )
             });
@@ -3122,7 +3124,13 @@ fn is_view_switch(action: crate::input::engine::KeyAction) -> bool {
     use crate::input::engine::KeyAction as A;
     matches!(
         action,
-        A::ViewDomains | A::ViewHost | A::ViewNetworks | A::ViewStorage | A::ViewEvents
+        A::ViewDomains
+            | A::ViewHost
+            | A::ViewNetworks
+            | A::ViewStorage
+            | A::ViewEvents
+            | A::PrevView
+            | A::NextView
     )
 }
 
@@ -3135,6 +3143,20 @@ fn switch_view(action: crate::input::engine::KeyAction, view: &mut View) -> bool
         A::ViewNetworks => *view = View::Networks,
         A::ViewStorage => *view = View::Storage,
         A::ViewEvents => *view = View::Events,
+        A::PrevView | A::NextView => {
+            // The top bar order; Detail and Gallery count as Domains.
+            const ORDER: [View; 5] = [View::Dashboard, View::Host, View::Networks, View::Storage, View::Events];
+            let at = ORDER.iter().position(|v| v == view).unwrap_or(0);
+            let to = if action == A::NextView {
+                (at + 1).min(ORDER.len() - 1)
+            } else {
+                at.saturating_sub(1)
+            };
+            // At either end (or from Detail going left) the view stays put.
+            if to != at {
+                *view = ORDER[to];
+            }
+        }
         _ => return false,
     }
     true

@@ -92,6 +92,8 @@ pub enum KeyAction {
     ViewNetworks,
     ViewStorage,
     ViewEvents,
+    PrevView,
+    NextView,
     Noop,
     /// `[[actions]]` entry N of config.toml.
     Custom(u8),
@@ -173,6 +175,8 @@ impl KeyAction {
         (Self::ViewNetworks, "view_networks"),
         (Self::ViewStorage, "view_storage"),
         (Self::ViewEvents, "view_events"),
+        (Self::PrevView, "prev_view"),
+        (Self::NextView, "next_view"),
         (Self::Noop, "noop"),
     ];
 

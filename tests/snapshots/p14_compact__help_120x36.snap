@@ -12,20 +12,20 @@ expression: "shot(120, 36, |f|\noverlays::help::render(f, &th, \"\", &virsh_tui:
   │ h / l       focus pane ← →  r           reboot           ␣M          migrate         :connect    qemu+ssh://h/sy │  
   │ H / L       prev / next tab R           reset            ␣s c/r/d    snapshot new/re :theme      tokyo-night     │  
   │ 1 … 5       switch view     p           pause / resume   ␣mi / ␣me   insert / eject  :sort       cpu | mem | nam │  
-  │ ⏎           open            Z           suspend to disk  ␣da / ␣dr   disk attach / r :w / :q     apply / close   │  
-  │ ⌫ / q       back            a           toggle autostart ␣ia / ␣il   NIC attach / li :!virsh     raw passthrough │  
-  │ /           filter          c           serial console   ␣x          export XML                                  │  
-  │ n / N       next / prev mat v           graphical viewer ␣t          edit tags       App                         │  
-  │                             e           edit XML ($EDITO ␣b          boot order      ?           this help       │  
-  │ Modes                       X           undefine                                     ,           settings        │  
-  │ i / a       edit field (INS                              Monitor                     C-r         force refresh   │  
-  │ ⎋           back to NORMAL  Yank                         t           60s · 5m · 1h   C-l         redraw          │  
-  │ V           visual select   yy          name             o           cycle sort      ZZ / :qa    quit            │  
-  │ m           mark / unmark   yu          uuid             f / F       cycle filter ch                             │  
-  │ :           ex command      yi          ip address                                                               │  
-  │ : ⇥         complete in : l yc          last virsh comma                                                         │  
+  │ ← / →       prev / next vie Z           suspend to disk  ␣da / ␣dr   disk attach / r :w / :q     apply / close   │  
+  │ ⏎           open            a           toggle autostart ␣ia / ␣il   NIC attach / li :!virsh     raw passthrough │  
+  │ ⌫ / q       back            c           serial console   ␣x          export XML                                  │  
+  │ /           filter          v           graphical viewer ␣t          edit tags       App                         │  
+  │ n / N       next / prev mat e           edit XML ($EDITO ␣b          boot order      ?           this help       │  
+  │                             X           undefine                                     ,           settings        │  
+  │ Modes                                                    Monitor                     C-r         force refresh   │  
+  │ i / a       edit field (INS Yank                         t           60s · 5m · 1h   C-l         redraw          │  
+  │ ⎋           back to NORMAL  yy          name             o           cycle sort      ZZ / :qa    quit            │  
+  │ V           visual select   yu          uuid             f / F       cycle filter ch                             │  
+  │ m           mark / unmark   yi          ip address                                                               │  
+  │ :           ex command      yc          last virsh comma                                                         │  
+  │ : ⇥         complete in : l                                                                                      │  
   │ C-p         command palette                                                                                      │  
-  │                                                                                                                  │  
   │                                                                                                                  │  
   │                                                                                                                  │  
   │                                                                                                                  │  
