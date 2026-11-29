@@ -20,6 +20,8 @@ pub fn default_map() -> HashMap<Vec<String>, KeyAction> {
     // Navigation.
     bind(&["j"], KeyAction::MoveDown);
     bind(&["k"], KeyAction::MoveUp);
+    bind(&["Down"], KeyAction::MoveDown);
+    bind(&["Up"], KeyAction::MoveUp);
     bind(&["g", "g"], KeyAction::GoTop);
     bind(&["G"], KeyAction::GoBottom);
     bind(&["C-d"], KeyAction::HalfDown);
@@ -79,6 +81,8 @@ pub fn default_map() -> HashMap<Vec<String>, KeyAction> {
     bind(&["L"], KeyAction::NextTab);
     bind(&["["], KeyAction::PrevTab);
     bind(&["]"], KeyAction::NextTab);
+    bind(&["Left"], KeyAction::PrevTab);
+    bind(&["Right"], KeyAction::NextTab);
     bind(&["u"], KeyAction::UndoField);
     bind(&["g", "x"], KeyAction::GotoXml);
     // View tabs: single digits resolve via KeyEngine::flush after an idle

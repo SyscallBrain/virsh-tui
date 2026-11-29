@@ -470,7 +470,7 @@ mod tests {
             Outcome::Applied(_)
         ));
         let text = std::fs::read_to_string(&path).unwrap();
-        assert!(text.contains(r#"prev_tab = ["H", "[", "C-h"]"#), "{text}");
+        assert!(text.contains(r#"prev_tab = ["H", "[", "Left", "C-h"]"#), "{text}");
     }
 
     #[test]

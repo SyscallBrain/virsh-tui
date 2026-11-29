@@ -218,7 +218,7 @@ mod tests {
     #[test]
     fn keys_of_sorts_shortest_first() {
         let map = default_map();
-        assert_eq!(keys_of(&map, KeyAction::PrevTab), vec![s(&["H"]), s(&["["])]);
+        assert_eq!(keys_of(&map, KeyAction::PrevTab), vec![s(&["H"]), s(&["["]), s(&["Left"])]);
         assert_eq!(keys_of(&map, KeyAction::GoTop), vec![s(&["g", "g"])]);
         assert_eq!(seq_text(&s(&["Space", "s", "c"])), "Space s c");
     }

@@ -14,14 +14,14 @@ an overlay is open it takes every key: nothing reaches the view behind it.
 
 | Key | Action | Name |
 |-----|--------|------|
-| `j` / `k` | down / up | `move_down` / `move_up` |
+| `j` / `k`, `↓` / `↑` | down / up | `move_down` / `move_up` |
 | `gg` / `G` | top / bottom | `go_top` / `go_bottom` |
 | `Ctrl-d` / `Ctrl-u` | half page down / up | `half_down` / `half_up` |
 | `Enter` | open | `open` |
 | `Backspace`, `q` | back (`q` quits from the top level) | `back` |
 | `/` | filter | `filter` |
 | `n` / `N` | next / previous match | `next_match` / `prev_match` |
-| `H` / `L`, `[` / `]` | previous / next tab | `prev_tab` / `next_tab` |
+| `H` / `L`, `[` / `]`, `←` / `→` | previous / next tab | `prev_tab` / `next_tab` |
 | `1` … `5` | Domains, Host, Networks, Storage, Events | `view_domains` … `view_events` |
 
 ### Domain actions
