@@ -191,7 +191,7 @@ History windows: `t` cycles 60 s → 5 min → 1 h (ring buffers per domain per 
 
 ## 6. Keymap (default — all remappable in `keymap.toml`)
 
-**Navigation**: `j/k` · `gg/G` · `C-d/C-u` · `h/l` focus pane · `H/L` prev/next inner tab · `1…5` views · `⏎` open · `⌫`/`q` back · `/` filter · `n/N` next/prev match.
+**Navigation**: `j/k` · `gg/G` · `C-d/C-u` · `h/l` focus pane · `H/L` prev/next inner tab · `1…5` views · `⏎` open · `⌫`/`q`/`⎋` back · `/` filter · `n/N` next/prev match.
 **Modes**: `i`/`a` edit field (INSERT) · `⎋` NORMAL · `V` visual select · `m` mark · `:` ex · `C-p` palette.
 **Domain**: `s` start · `S` shutdown · `D` destroy● · `r` reboot · `R` reset● · `p` pause/resume · `Z` managed-save · `a` autostart · `c` console · `v` viewer · `e` edit XML · `X` undefine●.
 **Yank**: `yy` name · `yu` uuid · `yi` ip · `yc` last command.
@@ -199,6 +199,7 @@ History windows: `t` cycles 60 s → 5 min → 1 h (ring buffers per domain per 
 **Monitor**: `t` window 60s/5m/1h · `+/-` refresh interval · `o` cycle sort · `g c/m/d/n` focus graph.
 **Ex**: `:start <dom>` · `:setmem <dom> 8G --live` · `:attach-iso <dom> <path>` · `:connect <uri>` · `:theme <name>` · `:sort <col>` · `:w` · `:q` · `:qa` · `:!virsh <args>` (raw passthrough, output in a pager).
 **App**: `?` help · `,` settings · `C-r` refresh · `C-l` redraw · `ZZ`/`:qa` quit.
+**Aliases** (additive, for non-vim users; none of the keys above change): `↑/↓` = `j/k` · `←/→` = prev/next view — inside an open domain, prev/next tab (both stop at the ends) · `⇥` = `l` focus pane · `⎋` = back in NORMAL (it still cancels a pending sequence or count, and still leaves INSERT/VISUAL first).
 Counts (`3j`) and `.` (repeat last action on the current/marked selection) work everywhere. Actions on marked domains apply to all marks (bulk).
 (● = confirmation required)
 
