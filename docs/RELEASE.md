@@ -19,6 +19,8 @@
    does everything except publish; the files are in the `dist` artifact.
    `scripts/dist.sh TARGET` builds the same files locally.
 6. Publish the AUR packages (below) once the GitHub release exists.
+7. `cargo publish` publishes the crate to crates.io after the GitHub release
+   exists (README.md links it; `cargo install --locked virsh-tui` installs it).
 
 ## AUR
 
