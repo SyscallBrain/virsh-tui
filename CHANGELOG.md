@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Alias keys for non-vim users, alongside the unchanged vim bindings:
+  `↑`/`↓` move like `j`/`k`; `←`/`→` switch views — and, inside an open
+  domain, its tabs — stopping at the ends; `⇥` focuses the next pane like
+  `l`; `⎋` goes back in NORMAL (it still cancels a pending sequence or
+  count first, and still leaves INSERT/VISUAL).
+
 ### Fixed
 
 - `C-l`, terminal resizes and returning from `$EDITOR` no longer ask the

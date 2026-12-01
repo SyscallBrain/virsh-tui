@@ -1768,3 +1768,104 @@ async fn backup_refuses_shut_off_domains_and_unknown_configs() {
     );
     assert!(app.active_job.is_none());
 }
+
+#[tokio::test]
+async fn arrows_step_through_the_views_and_stop_at_the_ends() {
+    let mut app = fixture_app();
+    let right = || ev(KeyCode::Right, KeyModifiers::empty());
+    let left = || ev(KeyCode::Left, KeyModifiers::empty());
+    assert_eq!(app.view, View::Dashboard);
+    app.handle_key_event(left());
+    assert_eq!(app.view, View::Dashboard, "stops at Domains");
+    for want in [
+        View::Host,
+        View::Networks,
+        View::Storage,
+        View::Events,
+        View::Events,
+    ] {
+        app.handle_key_event(right());
+        assert_eq!(app.view, want);
+    }
+    app.handle_key_event(left());
+    assert_eq!(app.view, View::Storage);
+}
+
+#[tokio::test]
+async fn arrows_switch_tabs_in_an_open_domain() {
+    let mut app = fixture_app();
+    app.detail = Some(DetailState::demo("vt-test-a"));
+    app.view = View::Detail;
+    let first = app.detail.as_ref().unwrap().tab;
+    app.handle_key_event(ev(KeyCode::Right, KeyModifiers::empty()));
+    assert_eq!(app.view, View::Detail);
+    let second = app.detail.as_ref().unwrap().tab;
+    assert_ne!(second, first);
+    app.handle_key_event(ev(KeyCode::Left, KeyModifiers::empty()));
+    assert_eq!(app.detail.as_ref().unwrap().tab, first);
+    app.handle_key_event(shift('L'));
+    assert_eq!(app.detail.as_ref().unwrap().tab, second, "same as L");
+}
+
+#[tokio::test]
+async fn arrows_stop_at_the_first_and_last_domain_tab() {
+    use ui::views::detail::DetailTab;
+    let mut app = fixture_app();
+    let mut d = DetailState::demo("vt-test-a");
+    d.tab = DetailTab::ALL[0];
+    app.detail = Some(d);
+    app.view = View::Detail;
+    app.handle_key_event(ev(KeyCode::Left, KeyModifiers::empty()));
+    assert_eq!(app.view, View::Detail);
+    assert_eq!(app.detail.as_ref().unwrap().tab, DetailTab::ALL[0]);
+    let last = *DetailTab::ALL.last().unwrap();
+    for _ in 0..DetailTab::ALL.len() + 2 {
+        app.handle_key_event(ev(KeyCode::Right, KeyModifiers::empty()));
+    }
+    assert_eq!(app.detail.as_ref().unwrap().tab, last);
+}
+
+#[tokio::test]
+async fn esc_goes_back_but_first_cancels_what_is_pending() {
+    let esc = || ev(KeyCode::Esc, KeyModifiers::empty());
+    let mut app = fixture_app();
+    let mut d = DetailState::demo("vt-test-a");
+    d.tab = DetailTab::Hardware;
+    d.hw_insert = true;
+    app.detail = Some(d);
+    app.view = View::Detail;
+    app.handle_key_event(esc());
+    assert_eq!(app.view, View::Detail, "Esc leaves INSERT first");
+    assert!(!app.detail.as_ref().unwrap().hw_insert);
+    app.handle_key_event(plain(' '));
+    app.handle_key_event(esc());
+    assert_eq!(app.view, View::Detail, "Esc cancels a pending sequence first");
+    app.handle_key_event(esc());
+    assert_eq!(app.view, View::Dashboard);
+    app.handle_key_event(esc());
+    assert_eq!(app.view, View::Dashboard, "Esc does nothing at the top level");
+}
+
+#[tokio::test]
+async fn tab_switches_panes_like_l() {
+    use ui::views::networks::NetFocus;
+    use ui::views::settings::SettingsPane;
+    let tab = || ev(KeyCode::Tab, KeyModifiers::empty());
+    let mut app = fixture_app();
+    app.view = View::Networks;
+    app.handle_key_event(tab());
+    assert_eq!(app.nets.focus, NetFocus::Leases);
+    app.handle_key_event(tab());
+    assert_eq!(app.nets.focus, NetFocus::Networks);
+
+    app.view = View::Storage;
+    let before = app.store.focus_pools;
+    app.handle_key_event(tab());
+    assert_ne!(app.store.focus_pools, before);
+
+    app.view = View::Dashboard;
+    app.settings = Some(ui::views::settings::SettingsState::open(&app.config));
+    assert_eq!(app.settings.as_ref().unwrap().pane, SettingsPane::Categories);
+    app.handle_key_event(tab());
+    assert_ne!(app.settings.as_ref().unwrap().pane, SettingsPane::Categories);
+}

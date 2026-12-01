@@ -2501,6 +2501,8 @@ impl App {
                         | A::ViewNetworks
                         | A::ViewStorage
                         | A::ViewEvents
+                        | A::PrevView
+                        | A::NextView
                         | A::Noop
                 )
             });
@@ -2518,14 +2520,30 @@ impl App {
             }
         }
         // ":" opens the ex line directly (also in the map).
-        for resolved in self.engine.feed(&seq) {
+        for mut resolved in self.engine.feed(&seq) {
+            use crate::input::engine::KeyAction as A;
+            // An open domain owns ←/→: they switch its tabs like H/L, but stop
+            // at the first and last tab instead of wrapping.
+            if self.view == View::Detail {
+                use crate::ui::views::detail::DetailTab;
+                let at = self
+                    .current_detail()
+                    .and_then(|d| DetailTab::ALL.iter().position(|t| *t == d.tab))
+                    .unwrap_or(0);
+                resolved.action = match resolved.action {
+                    A::PrevView if at == 0 => A::Noop,
+                    A::NextView if at + 1 == DetailTab::ALL.len() => A::Noop,
+                    A::PrevView => A::PrevTab,
+                    A::NextView => A::NextTab,
+                    other => other,
+                };
+            }
             if is_view_switch(resolved.action) && self.blocks_leaving_detail() {
                 continue;
             }
             if switch_view(resolved.action, &mut self.view) {
                 continue;
             }
-            use crate::input::engine::KeyAction as A;
             if resolved.action == A::Refresh {
                 self.request_refresh();
                 continue;
@@ -3122,7 +3140,13 @@ fn is_view_switch(action: crate::input::engine::KeyAction) -> bool {
     use crate::input::engine::KeyAction as A;
     matches!(
         action,
-        A::ViewDomains | A::ViewHost | A::ViewNetworks | A::ViewStorage | A::ViewEvents
+        A::ViewDomains
+            | A::ViewHost
+            | A::ViewNetworks
+            | A::ViewStorage
+            | A::ViewEvents
+            | A::PrevView
+            | A::NextView
     )
 }
 
@@ -3135,6 +3159,26 @@ fn switch_view(action: crate::input::engine::KeyAction, view: &mut View) -> bool
         A::ViewNetworks => *view = View::Networks,
         A::ViewStorage => *view = View::Storage,
         A::ViewEvents => *view = View::Events,
+        A::PrevView | A::NextView => {
+            // The top bar order; Detail and Gallery count as Domains.
+            const ORDER: [View; 5] = [
+                View::Dashboard,
+                View::Host,
+                View::Networks,
+                View::Storage,
+                View::Events,
+            ];
+            let at = ORDER.iter().position(|v| v == view).unwrap_or(0);
+            let to = if action == A::NextView {
+                (at + 1).min(ORDER.len() - 1)
+            } else {
+                at.saturating_sub(1)
+            };
+            // At either end (or from Detail going left) the view stays put.
+            if to != at {
+                *view = ORDER[to];
+            }
+        }
         _ => return false,
     }
     true

@@ -20,6 +20,8 @@ pub fn default_map() -> HashMap<Vec<String>, KeyAction> {
     // Navigation.
     bind(&["j"], KeyAction::MoveDown);
     bind(&["k"], KeyAction::MoveUp);
+    bind(&["Down"], KeyAction::MoveDown);
+    bind(&["Up"], KeyAction::MoveUp);
     bind(&["g", "g"], KeyAction::GoTop);
     bind(&["G"], KeyAction::GoBottom);
     bind(&["C-d"], KeyAction::HalfDown);
@@ -27,6 +29,7 @@ pub fn default_map() -> HashMap<Vec<String>, KeyAction> {
     bind(&["Enter"], KeyAction::Open);
     bind(&["Backspace"], KeyAction::Back);
     bind(&["q"], KeyAction::Back);
+    bind(&["Esc"], KeyAction::Back);
     bind(&["/"], KeyAction::Filter);
     bind(&["n"], KeyAction::NextMatch);
     bind(&["N"], KeyAction::PrevMatch);
@@ -73,6 +76,7 @@ pub fn default_map() -> HashMap<Vec<String>, KeyAction> {
     bind(&["m"], KeyAction::Mark);
     bind(&["V"], KeyAction::Visual);
     bind(&["l"], KeyAction::LeaseFocus);
+    bind(&["Tab"], KeyAction::LeaseFocus);
     bind(&["Space", "l"], KeyAction::LeasePin);
     bind(&["Space", "L"], KeyAction::LeaseUnpin);
     bind(&["H"], KeyAction::PrevTab);
@@ -88,6 +92,8 @@ pub fn default_map() -> HashMap<Vec<String>, KeyAction> {
     bind(&["3"], KeyAction::ViewNetworks);
     bind(&["4"], KeyAction::ViewStorage);
     bind(&["5"], KeyAction::ViewEvents);
+    bind(&["Left"], KeyAction::PrevView);
+    bind(&["Right"], KeyAction::NextView);
     // Modes.
     bind(&[":"], KeyAction::Ex);
     bind(&["C-p"], KeyAction::Palette);

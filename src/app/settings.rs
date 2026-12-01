@@ -39,7 +39,7 @@ pub(super) fn handle_settings_key(
             cycle_pane(st, -1);
             return true;
         }
-        KeyCode::Char('l') if key.modifiers.is_empty() => {
+        KeyCode::Char('l') | KeyCode::Tab if key.modifiers.is_empty() => {
             cycle_pane(st, 1);
             return true;
         }

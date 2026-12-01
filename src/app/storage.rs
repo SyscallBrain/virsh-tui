@@ -80,7 +80,7 @@ pub(super) fn handle_storage_key(
     let tok = KeySeq::from_event(&key);
     match tok.token() {
         "j" | "k" => false,
-        "h" | "l" => {
+        "h" | "l" | "Tab" => {
             store.focus_pools = !store.focus_pools;
             true
         }

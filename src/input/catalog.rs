@@ -54,6 +54,8 @@ pub const CATALOG: &[ActionInfo] = &[
     info(A::ViewNetworks, "Navigation", "view networks"),
     info(A::ViewStorage, "Navigation", "view storage"),
     info(A::ViewEvents, "Navigation", "view events"),
+    info(A::PrevView, "Navigation", "previous view"),
+    info(A::NextView, "Navigation", "next view"),
     info(A::Visual, "Modes", "visual select"),
     info(A::Mark, "Modes", "mark / unmark"),
     info(A::Ex, "Modes", "ex command"),

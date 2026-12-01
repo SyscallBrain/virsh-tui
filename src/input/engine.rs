@@ -92,6 +92,8 @@ pub enum KeyAction {
     ViewNetworks,
     ViewStorage,
     ViewEvents,
+    PrevView,
+    NextView,
     Noop,
     /// `[[actions]]` entry N of config.toml.
     Custom(u8),
@@ -173,6 +175,8 @@ impl KeyAction {
         (Self::ViewNetworks, "view_networks"),
         (Self::ViewStorage, "view_storage"),
         (Self::ViewEvents, "view_events"),
+        (Self::PrevView, "prev_view"),
+        (Self::NextView, "next_view"),
         (Self::Noop, "noop"),
     ];
 
@@ -300,7 +304,9 @@ impl KeyEngine {
     /// switches only via [`KeyEngine::flush`] after an idle timeout).
     pub fn feed(&mut self, key: &KeySeq) -> Vec<ResolvedAction> {
         let tok = key.token().to_string();
-        if tok == "Esc" {
+        // Esc cancels a pending sequence or count; on its own it is a key
+        // like any other (`back` by default).
+        if tok == "Esc" && (!self.pending.is_empty() || !self.count_buf.is_empty()) {
             self.pending.clear();
             self.count_buf.clear();
             return vec![];

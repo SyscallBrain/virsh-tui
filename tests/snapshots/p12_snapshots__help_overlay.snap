@@ -10,23 +10,23 @@ expression: "buffer_text(174, 43, |f|\noverlays::help::render(f, &th, \"\", &vir
          │ j / k       down / up                 s           start                      ␣n          new domain                :start      arch-dev                  │         
          │ gg / G      top / bottom              S           shutdown (ACPI)            ␣c          clone                     :setmem     arch-dev 8G --live        │         
          │ C-d / C-u   half page                 D           destroy (force off)        ␣r          rename                    :attach-iso arch-dev ~/iso/…          │         
-         │ h / l       focus pane ← →            r           reboot                     ␣M          migrate                   :connect    qemu+ssh://h/system       │         
+         │ h / l / ⇥   focus pane ← →            r           reboot                     ␣M          migrate                   :connect    qemu+ssh://h/system       │         
          │ H / L       prev / next tab           R           reset                      ␣s c/r/d    snapshot new/revert/del   :theme      tokyo-night               │         
          │ 1 … 5       switch view               p           pause / resume             ␣mi / ␣me   insert / eject ISO        :sort       cpu | mem | name          │         
-         │ ⏎           open                      Z           suspend to disk            ␣da / ␣dr   disk attach / resize      :w / :q     apply / close             │         
-         │ ⌫ / q       back                      a           toggle autostart           ␣ia / ␣il   NIC attach / link         :!virsh     raw passthrough           │         
-         │ /           filter                    c           serial console             ␣x          export XML                                                      │         
-         │ n / N       next / prev match         v           graphical viewer           ␣t          edit tags                 App                                   │         
-         │                                       e           edit XML ($EDITOR)         ␣b          boot order                ?           this help                 │         
-         │ Modes                                 X           undefine                                                         ,           settings                  │         
-         │ i / a       edit field (INSERT)                                              Monitor                               C-r         force refresh             │         
-         │ ⎋           back to NORMAL            Yank                                   t           60s · 5m · 1h             C-l         redraw                    │         
-         │ V           visual select             yy          name                       o           cycle sort                ZZ / :qa    quit                      │         
-         │ m           mark / unmark             yu          uuid                       f / F       cycle filter chips                                              │         
-         │ :           ex command                yi          ip address                                                                                             │         
-         │ : ⇥         complete in : line        yc          last virsh command                                                                                     │         
+         │ ← / →       prev / next view          Z           suspend to disk            ␣da / ␣dr   disk attach / resize      :w / :q     apply / close             │         
+         │ ⏎           open                      a           toggle autostart           ␣ia / ␣il   NIC attach / link         :!virsh     raw passthrough           │         
+         │ ⌫ / q / ⎋   back                      c           serial console             ␣x          export XML                                                      │         
+         │ /           filter                    v           graphical viewer           ␣t          edit tags                 App                                   │         
+         │ n / N       next / prev match         e           edit XML ($EDITOR)         ␣b          boot order                ?           this help                 │         
+         │                                       X           undefine                                                         ,           settings                  │         
+         │ Modes                                                                        Monitor                               C-r         force refresh             │         
+         │ i / a       edit field (INSERT)       Yank                                   t           60s · 5m · 1h             C-l         redraw                    │         
+         │ ⎋           back to NORMAL            yy          name                       o           cycle sort                ZZ / :qa    quit                      │         
+         │ V           visual select             yu          uuid                       f / F       cycle filter chips                                              │         
+         │ m           mark / unmark             yi          ip address                                                                                             │         
+         │ :           ex command                yc          last virsh command                                                                                     │         
+         │ : ⇥         complete in : line                                                                                                                           │         
          │ C-p         command palette                                                                                                                              │         
-         │                                                                                                                                                          │         
          │                                                                                                                                                          │         
          │                                                                                                                                                          │         
          │                                                                                                                                                          │         

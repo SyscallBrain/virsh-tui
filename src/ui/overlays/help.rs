@@ -30,6 +30,10 @@ fn seq_label(seq: &[String]) -> String {
             "Enter" => "⏎",
             "Backspace" => "⌫",
             "Esc" => "⎋",
+            "Left" => "←",
+            "Right" => "→",
+            "Up" => "↑",
+            "Down" => "↓",
             other => other,
         })
         .collect()
@@ -103,11 +107,12 @@ pub fn sections(map: &Keymap) -> Vec<Section> {
                 ("j / k", "down / up", false, &[A::MoveDown, A::MoveUp]),
                 ("gg / G", "top / bottom", false, &[A::GoTop, A::GoBottom]),
                 ("C-d / C-u", "half page", false, &[A::HalfDown, A::HalfUp]),
-                ("h / l", "focus pane ← →", false, &[]),
+                ("h / l / ⇥", "focus pane ← →", false, &[]),
                 ("H / L", "prev / next tab", false, &[A::PrevTab, A::NextTab]),
                 ("1 … 5", "switch view", false, &[]),
+                ("← / →", "prev / next view", false, &[A::PrevView, A::NextView]),
                 ("⏎", "open", false, &[A::Open]),
-                ("⌫ / q", "back", false, &[]),
+                ("⌫ / q / ⎋", "back", false, &[]),
                 ("/", "filter", false, &[A::Filter]),
                 ("n / N", "next / prev match", false, &[A::NextMatch, A::PrevMatch]),
             ],
@@ -255,7 +260,7 @@ pub fn view_sections() -> Vec<Section> {
             "Storage",
             "yellow",
             &[
-                ("h / l", "pools ⇄ volumes", false),
+                ("h / l / ⇥", "pools ⇄ volumes", false),
                 ("b / s / r", "build / start / refresh pool", false),
                 ("a", "toggle pool autostart", false),
                 ("D", "destroy pool", true),
@@ -272,7 +277,7 @@ pub fn view_sections() -> Vec<Section> {
             &[
                 ("n", "new network form", false),
                 ("e", "edit XML ($EDITOR)", false),
-                ("l", "focus leases", false),
+                ("l / ⇥", "focus leases", false),
                 ("␣l / ␣L", "pin / unpin lease", false),
                 ("yi", "copy lease IP", false),
                 ("s / D / X", "start / destroy / undefine", false),

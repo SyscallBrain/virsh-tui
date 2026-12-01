@@ -14,15 +14,16 @@ an overlay is open it takes every key: nothing reaches the view behind it.
 
 | Key | Action | Name |
 |-----|--------|------|
-| `j` / `k` | down / up | `move_down` / `move_up` |
+| `j` / `k`, `↓` / `↑` | down / up | `move_down` / `move_up` |
 | `gg` / `G` | top / bottom | `go_top` / `go_bottom` |
 | `Ctrl-d` / `Ctrl-u` | half page down / up | `half_down` / `half_up` |
 | `Enter` | open | `open` |
-| `Backspace`, `q` | back (`q` quits from the top level) | `back` |
+| `Backspace`, `q`, `Esc` | back (`q` quits from the top level) | `back` |
 | `/` | filter | `filter` |
 | `n` / `N` | next / previous match | `next_match` / `prev_match` |
 | `H` / `L`, `[` / `]` | previous / next tab | `prev_tab` / `next_tab` |
 | `1` … `5` | Domains, Host, Networks, Storage, Events | `view_domains` … `view_events` |
+| `←` / `→` | previous / next view (stops at Domains and Events); in an open domain, previous / next tab (stops at the first and last) | `prev_view` / `next_view` |
 
 ### Domain actions
 
@@ -75,7 +76,7 @@ an overlay is open it takes every key: nothing reaches the view behind it.
 | `o` | cycle sort | `sort_cycle` |
 | `f` / `F` | cycle filter chips | `chip_cycle` / `chip_cycle_back` |
 | `t` | history window 60 s / 5 min / 1 h | `window_cycle` |
-| `l` | focus the leases table (Networks) | `lease_focus` |
+| `l`, `Tab` | focus the leases table (Networks) | `lease_focus` |
 | `u` | undo field (hardware editor) | `undo_field` |
 | `gx` | go to the XML tab | `goto_xml` |
 
