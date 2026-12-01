@@ -3161,7 +3161,13 @@ fn switch_view(action: crate::input::engine::KeyAction, view: &mut View) -> bool
         A::ViewEvents => *view = View::Events,
         A::PrevView | A::NextView => {
             // The top bar order; Detail and Gallery count as Domains.
-            const ORDER: [View; 5] = [View::Dashboard, View::Host, View::Networks, View::Storage, View::Events];
+            const ORDER: [View; 5] = [
+                View::Dashboard,
+                View::Host,
+                View::Networks,
+                View::Storage,
+                View::Events,
+            ];
             let at = ORDER.iter().position(|v| v == view).unwrap_or(0);
             let to = if action == A::NextView {
                 (at + 1).min(ORDER.len() - 1)
