@@ -85,7 +85,7 @@ xmltree = "0.12.0"
 
 # Faster allocator for the static musl release builds (see src/lib.rs).
 [target.'cfg(target_env = "musl")'.dependencies]
-mimalloc = "0.1.52"
+mimalloc = "3.7.3"
 
 [dev-dependencies]
 insta = "1.49.0"
